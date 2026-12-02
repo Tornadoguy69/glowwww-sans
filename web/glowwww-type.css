@@ -1,0 +1,36 @@
+/* Glowwww Sans: type system. Drop fonts/woff2 next to this file or fix the urls. */
+@font-face{font-family:"Glowwww Sans";font-weight:400;font-display:swap;src:url("../fonts/woff2/GlowwwwSans-Regular.woff2") format("woff2")}
+@font-face{font-family:"Glowwww Sans";font-weight:500;font-display:swap;src:url("../fonts/woff2/GlowwwwSans-Medium.woff2") format("woff2")}
+@font-face{font-family:"Glowwww Sans";font-weight:700;font-display:swap;src:url("../fonts/woff2/GlowwwwSans-Bold.woff2") format("woff2")}
+@font-face{font-family:"Glowwww Sans";font-weight:800;font-display:swap;src:url("../fonts/woff2/GlowwwwSans-ExtraBold.woff2") format("woff2")}
+@font-face{font-family:"Glowwww Sans";font-weight:900;font-display:swap;src:url("../fonts/woff2/GlowwwwSans-Black.woff2") format("woff2")}
+
+:root{
+  --gw-ink:#1C1917;      /* wordmark ink */
+  --gw-orb:#222222;      /* orb disc */
+  --gw-red:#E53935;      /* ring red */
+  --gw-paper:#F4F1EC;
+  --gw-font:"Glowwww Sans",Inter,system-ui,sans-serif;
+
+  /* scale: 1.25 base, fluid at the top end */
+  --gw-t-micro:.75rem;
+  --gw-t-small:.875rem;
+  --gw-t-body:1rem;
+  --gw-t-lead:1.25rem;
+  --gw-t-h3:clamp(1.5rem,1.2rem + 1.2vw,2rem);
+  --gw-t-h2:clamp(2rem,1.4rem + 2.4vw,3.25rem);
+  --gw-t-h1:clamp(3rem,1.6rem + 5.6vw,6rem);
+  --gw-t-display:clamp(4.5rem,2rem + 10vw,11rem);
+}
+html{font-family:var(--gw-font);color:var(--gw-ink);font-kerning:normal;-webkit-font-smoothing:antialiased}
+.gw-display{font:900 var(--gw-t-display)/.86 var(--gw-font);letter-spacing:-.035em}
+.gw-h1{font:900 var(--gw-t-h1)/.92 var(--gw-font);letter-spacing:-.03em}
+.gw-h2{font:800 var(--gw-t-h2)/1 var(--gw-font);letter-spacing:-.025em}
+.gw-h3{font:700 var(--gw-t-h3)/1.1 var(--gw-font);letter-spacing:-.015em}
+.gw-lead{font:500 var(--gw-t-lead)/1.4 var(--gw-font);letter-spacing:-.005em}
+.gw-body{font:400 var(--gw-t-body)/1.55 var(--gw-font)}
+.gw-small{font:400 var(--gw-t-small)/1.45 var(--gw-font);letter-spacing:.005em}
+.gw-label{font:700 var(--gw-t-micro)/1 var(--gw-font);letter-spacing:.14em;text-transform:uppercase}
+.gw-orb-o{font-feature-settings:"ss01"}   /* every o becomes the mono orb */
+.gw-orb-color{font-feature-settings:"ss02"} /* every o becomes the red-ring colour orb (needs COLR support) */
+.gw-no-ligature{font-feature-settings:"rlig" 0} /* stop "glowwww" auto-swapping to the orb */
