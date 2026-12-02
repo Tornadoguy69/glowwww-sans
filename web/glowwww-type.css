@@ -1,4 +1,5 @@
-/* Glowwww Sans: type system. Drop fonts/woff2 next to this file or fix the urls. */
+/* Glowwww Sans: type system. Drop fonts/woff2 next to this file or fix the urls.
+   The lowercase o is the orb by default. Add .gw-plain-o for a normal o. */
 @font-face{font-family:"Glowwww Sans";font-weight:400;font-display:swap;src:url("../fonts/woff2/GlowwwwSans-Regular.woff2") format("woff2")}
 @font-face{font-family:"Glowwww Sans";font-weight:500;font-display:swap;src:url("../fonts/woff2/GlowwwwSans-Medium.woff2") format("woff2")}
 @font-face{font-family:"Glowwww Sans";font-weight:700;font-display:swap;src:url("../fonts/woff2/GlowwwwSans-Bold.woff2") format("woff2")}
@@ -31,6 +32,7 @@ html{font-family:var(--gw-font);color:var(--gw-ink);font-kerning:normal;-webkit-
 .gw-body{font:400 var(--gw-t-body)/1.55 var(--gw-font)}
 .gw-small{font:400 var(--gw-t-small)/1.45 var(--gw-font);letter-spacing:.005em}
 .gw-label{font:700 var(--gw-t-micro)/1 var(--gw-font);letter-spacing:.14em;text-transform:uppercase}
-.gw-orb-o{font-feature-settings:"ss01"}   /* every o becomes the mono orb */
-.gw-orb-color{font-feature-settings:"ss02"} /* every o becomes the red-ring colour orb (needs COLR support) */
-.gw-no-ligature{font-feature-settings:"rlig" 0} /* stop "glowwww" auto-swapping to the orb */
+.gw-orb-o{font-feature-settings:"ss01"}   /* uppercase O becomes the cap orb; lowercase o is already the orb */
+.gw-plain-o{font-feature-settings:"ss03"} /* get the plain o back */
+.gw-orb-color{font-feature-settings:"ss02"} /* every orb becomes the red-ring colour orb (needs COLR support) */
+.gw-no-ligature{font-feature-settings:"rlig" 0} /* stop the legacy "glowwww" rlig swap */

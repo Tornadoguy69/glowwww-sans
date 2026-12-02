@@ -1,10 +1,10 @@
 # Glowwww Sans
 
-**A heavy geometric sans cut from the Glowwww wordmark.** Flat terminals, sharp w's, and an `o` that can become the orb.
+**A heavy geometric sans cut from the Glowwww wordmark.** Flat terminals, sharp w's, and an `o` that is the orb.
 
 ![Glowwww Sans specimen](preview.png)
 
-Glowwww Sans is a five-weight display and UI family made for [Glowwww](https://glowwww.com), with a small party trick: type `glowwww` and the first `o` turns into the orb. It ships as OTF, TTF and WOFF2.
+Glowwww Sans is a five-weight display and UI family made for [Glowwww](https://glowwww.com). The lowercase `o` is the orb by default: type `o` and it comes out. It ships as OTF, TTF and WOFF2.
 
 ## What's inside
 
@@ -30,15 +30,22 @@ Open [`specimen.html`](specimen.html) in a browser for the full type specimen. I
 
 | Feature | What it does | How to use it |
 | --- | --- | --- |
-| `rlig` | Typing `glowwww` swaps the first `o` for the orb automatically. On by default. | Just type `glowwww` |
-| `ss01` | Turns every lowercase `o` into the mono orb, and every uppercase `O` into the cap orb. | `font-feature-settings: "ss01"` |
-| `ss02` | Turns every `o` into the red-ring colour orb. Needs a COLR-capable app or browser. | `font-feature-settings: "ss02"` |
+| Default | Every lowercase `o` is the mono orb. | Just type `o` |
+| `ss03` | Swaps the orb back to a normal `o`. | `font-feature-settings: "ss03"` |
+| `ss01` | Turns uppercase `O` into the cap orb. | `font-feature-settings: "ss01"` |
+| `ss02` | Turns every orb into the red-ring colour orb. Needs a COLR-capable app or browser. | `font-feature-settings: "ss02"` |
 | `U+E000` | The colour orb as a standalone glyph. | Insert the character directly |
 
-Turn the automatic orb off with:
+Turn the orb off and get the plain letter back with:
 
 ```css
-font-feature-settings: "rlig" 0;
+font-feature-settings: "ss03";
+```
+
+The stylesheet ships a helper for it:
+
+```html
+<p class="gw-body gw-plain-o">body copy with a normal o.</p>
 ```
 
 ## Install on your computer
@@ -57,7 +64,7 @@ The quickest route is [`web/glowwww-type.css`](web/glowwww-type.css). It expects
 <link rel="stylesheet" href="web/glowwww-type.css">
 
 <h1 class="gw-display">glowwww</h1>
-<p class="gw-body">A heavy geometric sans cut from the wordmark.</p>
+<p class="gw-body gw-plain-o">A heavy geometric sans cut from the wordmark.</p>
 ```
 
 Or wire up the fonts yourself:
@@ -100,6 +107,8 @@ A Tailwind config snippet lives in [`web/tailwind.snippet.js`](web/tailwind.snip
 ## Character set
 
 Latin `A-Z` and `a-z`, digits `0-9`, common punctuation, and symbols including `$`.
+
+The lowercase `o` is the orb. Use `ss03` for the plain letter.
 
 Not included yet: accented letters and Devanagari. Text using them falls back to the next font in your stack.
 
